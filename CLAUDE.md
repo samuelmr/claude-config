@@ -6,15 +6,39 @@
 - Pass commit messages with `-m` or `-F <file>`. Never run a command that waits on stdin or an editor (bare `cat`, `git commit` without a message, `git rebase -i`).
 - I work in VS Code chats. Don't start background sessions for me to attach to (`claude --bg`). When work belongs in a new chat, give the model and effort to pick and what to type there: `/work <n>` for a dispatched plan task, otherwise a self-contained prompt in a code block.
 
+## Shell gotchas (zsh on macOS)
+
+- Wrap variables in braces before modifiers: use `${s}:test`, not `$s:test`.
+- Never redirect output into a file the same command reads. Write to a temp file, then move it into place.
+- Always scope `grep` and `find` to the repo path.
+- Don't search `~` recursively except when explicitly asked to `search` or `find`.
+
 ## Git worktrees
 
 - node_modules is not shared between worktrees. Right after entering a worktree, run `npm ci` (and the Python install, if the project has one) before running any tests.
 - Never commit node_modules or a symlink to it. Check `git status` before every commit.
 
+## Git safety
+
+- "Don't push" means no remote operations of any kind. That includes `git push`, deleting remote branches, and pushing tags.
+- Before merging, run `git fetch origin` and check whether main has moved, since another chat may have merged first.
+- Confirm a branch is merged and pushed to main before polling for a publish or deploy.
+- After every push, watch the GitHub Actions runs with `gh run watch` and confirm the deployed site responds.
+
 ## Personal plans
 
 - A project may have a personal plan in `<main checkout>/.claude/plan/` (its own git repo, never committed to the project). The `ideate`, `refine`, `execute` and `work` skills manage it; their `format.md` describes it.
 - If the user's request matches a plan task, say so and work on it as that task. Only a session in the main checkout edits the plan, and it pulls before and pushes after with `plan-sync.sh`. A session doing one task reports instead: a subagent in its reply, a `/work` chat through its task's outbox.
+- Other chats (`/execute`, `/refine`) edit the plan at the same time. Before editing it, re-read the file and pull. Only touch the card you are working on.
+- Never remove a card you didn't create in this session.
+- Before assigning a decision ID (`D##`), look up the highest existing ID.
+- If the user mentions a task, check which worktree or task it belongs to before editing.
+
+## Scope discipline
+
+- Apply changes only to the exact place the user named. If a similar change might also fit elsewhere, ask instead of doing it.
+- When asked to 'draft an issue' or 'draft a message', produce only the draft. Don't investigate infrastructure or implement anything.
+- Don't raise alarming warnings (for example, lost Trust Marks) until you have verified them.
 
 ## Finishing a piece of work
 
