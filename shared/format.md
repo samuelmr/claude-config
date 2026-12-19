@@ -24,11 +24,42 @@ Use `plan-sync.sh` (next to this file) for everything that touches the plan's gi
 - `plan-sync.sh task <n>`: creates the mailbox of task `<n>` (see "Task mailbox") and
   prints its folder.
 
-**One writer.** Only a session running in the main checkout edits the plan. A session
-doing one task (a subagent, or a chat opened with `/work`) never edits it, even
-though an editor chat starts in the main checkout: a subagent reports in its reply, a
-task chat writes only its own outbox, and the session that dispatched it records the
-result.
+**Who writes.** Only sessions running in the main checkout (`/ideate`, `/refine`,
+`/execute`) edit the plan, and several of them may be open at once: see "Several
+chats at once". A session doing one task (a subagent, or a chat opened with `/work`)
+never edits it, even though an editor chat starts in the main checkout: a subagent
+reports in its reply, a task chat writes only its own outbox, and the session that
+dispatched it records the result.
+
+## Several chats at once
+
+Two chats in the main checkout edit the same files on disk. `plan-sync.sh pull` only
+brings in other machines' changes, so it doesn't protect one local chat from another.
+What a chat read earlier in the conversation may be out of date by the time it writes.
+So every chat that edits the plan follows these rules:
+
+- **Re-read before every write.** Read the file again right before changing it, not
+  only at the start of the session. Base the change on what is there now.
+- **Small edits, never a whole file.** Change one card, one line or one section at a
+  time with Edit. Never write `plan.md`, `backlog.md` or `decisions.md` out whole from
+  what you remember of them.
+- **Say what changed.** If the re-read shows that another chat changed something since
+  your last read, tell the user in one line per change, for example "#14 is now
+  `in progress` (another chat)", and take it into account before going on.
+- **Numbers at the last moment.** Work out a new `#n` or `D##` right before writing
+  it, from the files as they are then, never earlier in the conversation.
+- **Reordering.** Agree the order with the user as a list of numbers. To apply it,
+  re-read `plan.md`, move the cards into that order one by one, and leave cards the
+  list doesn't name (added by another chat) where they are; tell the user about them.
+- **Who owns what.** The `/execute` chat owns task statuses from `in progress` on,
+  `archive.md` entries for done tasks, and the mailboxes. `/refine` owns card contents
+  (except Status), `ready`/`draft`/`parked`, and the order. `/ideate` owns
+  `backlog.md`, apart from the items `/refine` moves out. If a change belongs to the
+  other chat, suggest it to the user instead of making it.
+- **Append only** to `log.md`, at the end, re-reading it first.
+- **Push right after each change**, so a commit holds only that change. `plan-sync.sh
+  push` commits everything in the folder, so another chat's change can still land in
+  your commit; that is harmless, the files are what count.
 
 ## Files
 
@@ -54,6 +85,7 @@ highest number found in `backlog.md`, `plan.md` and `archive.md`, plus one:
 grep -ohE '^(###|-) #[0-9]+' backlog.md plan.md archive.md | grep -oE '[0-9]+' | sort -n | tail -1
 ```
 
+Run it right before writing the new item, not earlier (see "Several chats at once").
 Never reuse a number. When an item is split, the parts get new numbers and the
 original goes to the archive as `split into #23, #24`.
 

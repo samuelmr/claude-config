@@ -7,6 +7,8 @@ argument-hint: "[a wish to add]"
 # Ideate: collect wishes into the backlog
 
 [format.md](format.md) defines the plan's files, numbering and sync. Read it first.
+Another chat may edit the plan at the same time: follow its "Several chats at once"
+rules on every write, and work out each new item's number right before adding it.
 
 Arguments: `$ARGUMENTS`
 

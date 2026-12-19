@@ -7,7 +7,8 @@ argument-hint: "[<number> | next]"
 # Refine: from wishes to ready tasks
 
 [format.md](format.md) defines the card, the definition of ready and the defaults.
-Read it first.
+Read it first. Another `/refine`, `/ideate` or `/execute` chat may edit the plan at the
+same time: follow its "Several chats at once" rules on every write.
 
 Arguments: `$ARGUMENTS`
 
@@ -60,8 +61,9 @@ Propose an order and explain it in a few lines. Ordering principles:
 - risky unknowns early (prototypes, interop, anything that may change the design)
 - cheap wins where they don't delay the above
 
-Show the proposed order as a numbered list with one line per task. Apply the order
-once the user accepts it or adjusts it, then update the dependency graph.
+Show the proposed order as a numbered list with one line per task. Once the user
+accepts or adjusts it, apply it as format.md's "Reordering" rule says (re-read, move
+cards one by one, keep cards another chat added), then update the dependency graph.
 
 ## `/refine <number>`: one item to ready
 
@@ -107,7 +109,8 @@ The user checks a card; they don't fill it in. For every field:
 
 ## Finish
 
-Write all changes to the plan files, update the dependency graph, add a line to
-`log.md` (`date · refine · #14, #15 ready; #18 split into #31, #32`), and push the plan.
+Write all changes to the plan files (re-reading each first), update the dependency
+graph, add a line to `log.md`
+(`date · refine · #14, #15 ready; #18 split into #31, #32`), and push the plan.
 End with your opinion on the next step. Usually that is `/execute` with the tasks that
 are now ready and could run in parallel.

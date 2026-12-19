@@ -11,9 +11,11 @@ disable-model-invocation: true
 
 Arguments: `$ARGUMENTS` (task numbers the user wants in the batch, if any)
 
-This session is the **orchestrator**, and the only one that writes the plan. It must
-run in the main checkout: if `git rev-parse --show-toplevel` is not the first path in
-`git worktree list`, say so and stop.
+This session is the **orchestrator**: the only one that dispatches tasks, sets their
+status from `in progress` on, merges, and writes the task mailboxes. It must run in
+the main checkout: if `git rev-parse --show-toplevel` is not the first path in
+`git worktree list`, say so and stop. A `/refine` or `/ideate` chat may edit the plan
+at the same time: follow format.md, "Several chats at once".
 
 ## 1. Load and reconcile
 
