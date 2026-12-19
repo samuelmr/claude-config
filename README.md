@@ -87,6 +87,32 @@ In practice: `/execute` says "New chat · sonnet, effort medium: `/work 6`". You
 a chat, pick that model and effort, type `/work 6`, and work. When it's done, go back
 to the `/execute` chat. It has already seen the report, or you say "#6 done".
 
+## Project conventions
+
+The skills don't hard-code anything about a project. They read these headings from the
+project's own `CLAUDE.md` (details in `shared/format.md`):
+
+- `## Verify`: test and lint commands. Run on each task's branch and again on main
+  after merging.
+- `## Try it`: how to start the app, so you can look at a change before approving it.
+- `## After merge`: what `/execute` does once an approved task is merged, for example
+  push, wait for the deploy, check the live result, then merge a follow-up change that
+  needed the deploy. It runs the steps in order and stops at the first failure: the
+  task then stays in the plan as `blocked (after merge: …)` until you decide, and goes
+  to the archive only when every step has passed. The project is pushed only if this
+  section says so; merging anything beyond the task's own branch needs your approval
+  unless the section says otherwise.
+
+Example, for a project that publishes to GitHub Pages:
+
+```markdown
+## After merge
+1. Push main (allowed).
+2. Wait for the Pages deploy (`gh run watch`).
+3. Check that the published file's hash at <URL> matches `snapshots/<name>.sha256`.
+4. Merge the task's follow-up branch (no extra approval needed), run the tests, push.
+```
+
 ## Plans
 
 Each project's plan lives in `<main checkout>/.claude/plan/`, its own git repo, ignored

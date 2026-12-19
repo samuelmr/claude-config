@@ -156,11 +156,20 @@ When a task reports back:
   conflict, resolve it if the resolution is obvious. Otherwise show it and ask.
 - Merge in the main checkout with the project's merge style (default
   `git merge --no-ff <branch>`), and run the Verify commands on main.
+- If the project has `## After merge`, run its steps in order, before cleaning up, and
+  tell the user the result of each in one line. Wait for deploys with `gh run watch`
+  or by polling the live URL for at most 15 minutes.
+  - If a step fails, stop: don't retry, don't revert, don't skip ahead. Set the task
+    to `blocked (after merge: <step> failed)`, show the user what failed, and ask. Keep
+    the worktree and branch until the user decides.
+  - A step that merges or publishes something beyond this task's own branch needs its
+    own approval, unless the section says otherwise.
 - Stop the app processes you started for this task (only yours, by port). Remove the
   worktree and delete the branch, and delete the task's mailbox `<plan>/tasks/<n>/`.
 - Move the task to `archive.md` with its merge commit, add a line to `log.md`, update
-  the dependency graph, and push the plan. Don't push the project unless the user
-  asks.
+  the dependency graph, and push the plan. A task goes to the archive only when every
+  After merge step has passed. Don't push the project unless the user asks or the
+  project's `## After merge` says so.
 
 **No:** leave everything in place, record what the user wants changed, and resume the
 subagent to make the change. For a task chat, write it as a `change` message in the

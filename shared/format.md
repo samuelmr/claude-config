@@ -241,11 +241,19 @@ The skills don't hard-code project specifics. They read them from the project's
 
 - `## Verify`: how to run tests and lint
 - `## Try it`: how to run the app so the user can look at a change
+- `## After merge`: steps to run once a task is merged into main, such as pushing,
+  waiting for a deploy, checking the live result, or a follow-up change that has to
+  wait for the deploy. `/execute` runs them in order and stops at the first failure.
+  The project repository is pushed only if this section says so.
 - branch, worktree and merge rules, under any heading
 
 Where the project says nothing, use these defaults: worktree
 `.claude/worktrees/<n>-<slug>` on branch `<n>-<slug>` from local `main`; merge with
-`git merge --no-ff`; never push the project repository unless the user asks.
+`git merge --no-ff`; nothing after the merge but Verify on main; never push the
+project repository unless the user asks.
+
+`## Verify` checks the code locally, before and at the merge. `## After merge` checks
+what happens outside the repository once the change is published.
 
 ## Log entry
 
