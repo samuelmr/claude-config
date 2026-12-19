@@ -23,6 +23,7 @@ git ignore file, so worktrees made there never show up in, or get staged by, the
   - `/refine [<n> | next]`: wishes → planned tasks; prioritize; get tasks to the definition of ready.
   - `/execute [<n> ...]`: agree a parallel batch, dispatch subagents and chats with each task's model and effort, review, merge after approval, launch what unblocks.
   - `/work <n>`: do one interactive task in its own chat, talking to the `/execute` chat through a mailbox.
+- `skills/upstream-issues/`: `/upstream-issues` drafts upstream issues for bugs fixed on fork branches (one Sonnet subagent per bug when there are three or more), from a fixed template, into the project's `.claude/drafts/issues/` (kept out of git). `/upstream-issues status` shows which are posted; `posted <draft> <url>` ticks one off. It never posts.
 - `shared/`: `format.md` (the plan format, definition of ready, defaults, task mailbox), `plan-sync.sh` and the templates. Each skill links to them.
 
 ## Skills
@@ -47,7 +48,9 @@ add a task whose dependencies aren't done. Autonomous tasks run as subagents in 
 background; interactive ones get a mailbox and a one-line prompt for a new chat. As
 each task reports back, it records the result, shows you what to look at, merges
 after you approve, and starts the tasks that unblocks. It is the only chat that
-changes the plan while a batch runs.
+dispatches tasks, sets their status from `in progress` on, and merges. A `/refine` or
+`/ideate` chat can edit the plan at the same time; `format.md`'s "Several chats at
+once" rules keep them from overwriting each other.
 
 **`/work`** is what you type in a new chat to do an interactive task: `/work 6`. It
 reads the brief from the task's inbox and the card from the plan, works in the
