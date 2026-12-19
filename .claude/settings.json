@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch *)",
+      "Bash(git push *)",
+      "Bash(gh run *)"
+    ]
+  }
+}
