@@ -44,7 +44,7 @@ the largest batch that can run at once:
 
 Also list the tasks that will follow in this run once their dependencies are merged.
 
-Show it as a table: number, title, model/effort, mode, how it runs (subagent or
+Show it as a table: number, shortname, title, model/effort, mode, how it runs (subagent or
 chat), and what it unblocks. Add one line on cost if the batch has several opus
 tasks. Then say what you are unsure about, ask, and give your recommendation.
 
@@ -70,7 +70,7 @@ may start automatically, and get a yes.
 
 For each task, set its status to
 `in progress (<branch>, <worktree>, <date>, <machine>)`. Use the project's naming,
-or `<n>-<slug>` on `.claude/worktrees/<n>-<slug>`. Run `hostname -s` for the machine.
+or `<n>-<shortname>` on `.claude/worktrees/<n>-<shortname>`. Run `hostname -s` for the machine.
 Push the plan, then start the work.
 
 **Autonomous tasks: subagents.** Use the Agent tool with the card's model and effort,
@@ -112,7 +112,7 @@ Never run `claude --bg`. For each task:
    - Notes: <anything the worker needs that the card doesn't say, or none>
    ```
 
-3. Give the user one line per task: "New chat · <model>, effort <effort>: `/work <n>`".
+3. Give the user one line per task: "#<n> <shortname> · new chat · <model>, effort <effort>: `/work <n>`".
 
 An autonomous task too large for a subagent can run the same way; the user follows
 `/work <n>` with `/goal <its Done-when checks pass>`.
@@ -146,7 +146,7 @@ When a task reports back:
 3. If the change shows in the app and the project has a `## Try it` section, start it
    from the task's worktree on a free port, and give the user the link and one line
    on what to look at.
-4. Ask one yes/no question: "Approve #<n>? (merge to main and clean up)". Ask one task
+4. Ask one yes/no question: "Approve #<n> <shortname>? (merge to main and clean up)". Ask one task
    at a time, in merge order: tasks that unblock others first.
 
 **Yes:**

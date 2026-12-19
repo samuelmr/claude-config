@@ -60,9 +60,9 @@ When every Done-when check passes:
 1. Commit everything on the branch; `git status` is clean.
 2. Write a `report`: branch; what changed; the checks and their results; anything
    surprising; open questions. At most 15 lines, no code listings.
-3. Ring the doorbell, and tell the user: "#<n> is ready for review in the `/execute`
-   chat." If the doorbell couldn't reach it, add: "Tell it '#<n> done' when you're
-   back there."
+3. Ring the doorbell, and tell the user: "#<n> <shortname> is ready for review in the
+   `/execute` chat." If the doorbell couldn't reach it, add: "Tell it '#<n> done' when
+   you're back there."
 
 A `change` message later means the user wants something reworked: make the change in
 the same worktree, run the checks again, and write a new `report`.

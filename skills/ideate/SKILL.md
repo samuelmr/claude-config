@@ -29,10 +29,11 @@ header (developer initials, date) from what you know, and ask only for what's mi
 
 ## 2. Quick add
 
-If arguments were given, add them as one backlog item under the next free number.
+If arguments were given, add them as one backlog item under the next free number,
+with a shortname (format.md, "Numbers and shortnames").
 Record the user's words, plus anything you noticed in a quick look at the code that
-the item will have to deal with. Push the plan, and reply with the number and one
-line. Stop there: no interview.
+the item will have to deal with. Push the plan, and reply with the number, the
+shortname and one line. Stop there: no interview.
 
 ## 3. Interview
 
@@ -58,7 +59,7 @@ Then interview, in rounds:
 
 Record as you go, not only at the end:
 
-- each wish as a backlog item under its own number
+- each wish as a backlog item under its own number and shortname
 - the goal and out-of-scope lines in `plan.md`'s header, when they are new or have
   changed
 - choices the user made with a reason in `decisions.md`, for example "web app, not
@@ -69,6 +70,6 @@ Push the plan after each round, with a message such as `Backlog: add #31-#35`.
 
 ## 4. Finish
 
-Give a short summary: the wishes added (number and title), and your opinion on where
+Give a short summary: the wishes added (number, shortname and title), and your opinion on where
 to start: which wishes are the core, which depend on others, and which are cheap
 wins. Suggest `/refine` as the next step, and name the items you would refine first.

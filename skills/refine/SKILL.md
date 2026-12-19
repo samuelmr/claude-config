@@ -46,7 +46,7 @@ Continue with the matching section below.
 
 ### Turning backlog items into tasks
 
-For each chosen item: move it from `backlog.md` to `plan.md` under the same number,
+For each chosen item: move it from `backlog.md` to `plan.md` under the same number and shortname,
 as a `draft` card, at the position its priority suggests. Fill in as much of the card
 as you can (see "Drafting a card"). If an item is really several tasks, split it and
 say so. Several wishes that make one task can be merged: the merged task keeps one

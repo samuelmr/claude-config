@@ -75,10 +75,26 @@ So every chat that edits the plan follows these rules:
 Read only what the job needs. `archive.md` is rarely needed: just its numbers, to
 find the next free one.
 
-## Numbers
+## Numbers and shortnames
 
-Every item has one number for its whole life, from wish to archive: `#14` stays `#14`
-when it moves from `backlog.md` to `plan.md` to `archive.md`. A new item takes the
+Every item has one number and one shortname for its whole life, from wish to archive:
+`#14 notes-export` stays `#14 notes-export` when it moves from `backlog.md` to
+`plan.md` to `archive.md`.
+
+**Shortname**: one to three lowercase words joined by hyphens, naming the thing rather
+than the action (`notes-export`, not `add-export-feature`), unique within the plan.
+It is given when the item is created and never changes, even if the title does. It is
+also the default branch and worktree name: `<n>-<shortname>`. An item from before
+shortnames existed gets one the next time a skill edits it; tell the user in one line.
+
+**Referring to items.** When you mention an item to the user, in chat or in a question,
+write the number and the shortname together: `#14 notes-export`, then the title if it
+helps. A bare number is fine only when the user just used it themselves (for example
+right after `/work 14`, about that task) or in a table that has a shortname column.
+In the plan files, headings, archive lines, log lines and the dependency graph carry
+both; `Depends:` and `Parallel with:` lists may use bare numbers.
+
+**Numbers.** A new item takes the
 highest number found in `backlog.md`, `plan.md` and `archive.md`, plus one:
 
 ```sh
@@ -86,13 +102,15 @@ grep -ohE '^(###|-) #[0-9]+' backlog.md plan.md archive.md | grep -oE '[0-9]+' |
 ```
 
 Run it right before writing the new item, not earlier (see "Several chats at once").
-Never reuse a number. When an item is split, the parts get new numbers and the
-original goes to the archive as `split into #23, #24`.
+Never reuse a number or a shortname. When an item is split, the parts get new numbers
+and shortnames and the original goes to the archive as
+`split into #23 export-zip, #24 export-menu`. When items are merged, the merged task
+keeps one item's number and shortname.
 
 ## Backlog item
 
 ```markdown
-### #14 · Export notes as Markdown
+### #14 · notes-export · Export notes as Markdown
 - Added: 2026-10-21 · Source: ideate interview
 - What the user said, in their words where possible. Rough is fine: open questions,
   alternatives, links. No implementation detail is required yet.
@@ -101,7 +119,7 @@ original goes to the archive as `split into #23, #24`.
 ## Plan task (the card)
 
 ```markdown
-### #14 · Export notes as Markdown
+### #14 · notes-export · Export notes as Markdown
 - Status: `ready` · Model: sonnet · Effort: medium · Mode: autonomous
 - Depends: #12 · Parallel with: #15, #17
 - Repos: app (only when the task touches more than the current repo)
@@ -126,16 +144,16 @@ Status values:
 Done tasks leave `plan.md` and go to `archive.md`:
 
 ```markdown
-- #14 · Export notes as Markdown · done 2026-10-22 (a1b2c3d) · sonnet/medium
+- #14 · notes-export · Export notes as Markdown · done 2026-10-22 (a1b2c3d) · sonnet/medium
 ```
 
 The order of tasks in `plan.md` is the priority order. Keep the dependency graph at
 the end of `plan.md` current whenever dependencies change:
 
 ```text
-#12 ─► #14 ─┐
-#15 ────────┼─► #18
-#17 ────────┘
+#12 note-slugs ─► #14 notes-export ─┐
+#15 tag-filter ─────────────────────┼─► #18 share-link
+#17 notes-search ───────────────────┘
 ```
 
 ## Definition of ready
@@ -203,7 +221,7 @@ Session: ctrldash-14
 Read up to: inbox 2
 
 ## 1 · 2026-11-01 14:02 · plan
-Exporting needs a stable slug per note. Suggest a new task before #18: "Add note slugs".
+Exporting needs a stable slug per note. Suggest a new task before #18 share-link: "Add note slugs".
 Agreed with the user: this task only reads slugs; it doesn't create them.
 
 ## 2 · 2026-11-01 15:40 · report
@@ -248,7 +266,7 @@ The skills don't hard-code project specifics. They read them from the project's
 - branch, worktree and merge rules, under any heading
 
 Where the project says nothing, use these defaults: worktree
-`.claude/worktrees/<n>-<slug>` on branch `<n>-<slug>` from local `main`; merge with
+`.claude/worktrees/<n>-<shortname>` on branch `<n>-<shortname>` from local `main`; merge with
 `git merge --no-ff`; nothing after the merge but Verify on main; never push the
 project repository unless the user asks.
 
@@ -258,7 +276,7 @@ what happens outside the repository once the change is published.
 ## Log entry
 
 ```markdown
-- 2026-10-22 · #14 · sonnet/medium · Done on 14-notes-export, 112/112 tests green.
+- 2026-10-22 · #14 notes-export · sonnet/medium · Done on 14-notes-export, 112/112 tests green.
   Surprise: notes had no stable slug; added one.
 ```
 
