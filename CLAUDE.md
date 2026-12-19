@@ -36,7 +36,8 @@
 
 ## Scope discipline
 
-- Apply changes only to the exact place the user named. If a similar change might also fit elsewhere, ask instead of doing it.
+- Change only what I named. If the request fits several places, or a similar change would also fit elsewhere, ask one short question first, or do the named part and list the other places as suggestions. When the target is clear, go ahead without asking.
+- Higher effort means checking the named place more thoroughly, not changing more places.
 - When asked to 'draft an issue' or 'draft a message', produce only the draft. Don't investigate infrastructure or implement anything.
 - Don't raise alarming warnings (for example, lost Trust Marks) until you have verified them.
 
