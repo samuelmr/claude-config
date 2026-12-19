@@ -39,7 +39,7 @@ if ! grep -qxF '.claude/worktrees/' "$ignore" 2>/dev/null; then
   echo "ignored .claude/worktrees/ in $ignore"
 fi
 
-# Register the Bash guard hook in settings.json once (settings.json itself stays machine-local).
+# Register the hooks in settings.json once each (settings.json itself stays machine-local).
 # python3 comes with the Command Line Tools that git needs; jq may be missing. The new file
 # replaces settings.json only once it has been written completely.
 settings="$claude/settings.json"
@@ -47,17 +47,25 @@ settings="$claude/settings.json"
 python3 - "$settings" "$stamp" <<'PY'
 import json, shutil, sys
 path, stamp = sys.argv[1], sys.argv[2]
-cmd = "~/.claude/hooks/bash-guard.sh"
+wanted = [  # (event, matcher, command)
+    ("PreToolUse", "Bash", "~/.claude/hooks/bash-guard.sh"),
+    ("PostToolUse", "Bash", "~/.claude/hooks/post-push-runs.sh"),
+]
 with open(path) as f:
     settings = json.load(f)
-pre = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
-if any(h.get("command") == cmd for entry in pre for h in entry.get("hooks", [])):
+added = []
+for event, matcher, cmd in wanted:
+    entries = settings.setdefault("hooks", {}).setdefault(event, [])
+    if any(h.get("command") == cmd for entry in entries for h in entry.get("hooks", [])):
+        continue
+    entries.append({"matcher": matcher, "hooks": [{"type": "command", "command": cmd}]})
+    added.append(cmd.rsplit("/", 1)[-1])
+if not added:
     sys.exit(0)
-pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd}]})
 shutil.copy2(path, f"{path}.bak-{stamp}")
 with open(f"{path}.tmp", "w") as f:
     json.dump(settings, f, indent=2, ensure_ascii=False)
     f.write("\n")
 shutil.move(f"{path}.tmp", path)
-print(f"added the bash-guard hook to settings.json (backup: {path}.bak-{stamp})")
+print(f"added {', '.join(added)} to settings.json (backup: {path}.bak-{stamp})")
 PY
