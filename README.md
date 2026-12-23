@@ -16,7 +16,7 @@ git ignore file, so worktrees made there never show up in, or get staged by, the
 ## Contents
 
 - `CLAUDE.md`: global instructions (macOS tools, worktrees, plans, finishing work).
-- `hooks/bash-guard.sh`: blocks GNU-style `sed -i`, `git commit` without a message, and commits with `node_modules` staged.
+- `hooks/bash-guard.sh`: blocks GNU-style `sed -i`, `git commit` without a message, commits with `node_modules` staged, redirects onto tracked files, and `git push --force`. Asks you first before a push to main, `--force-with-lease`, and deleting a branch (`git branch -D`, `git push --delete`) whose work main doesn't have yet. A branch that is merged, rebased, cherry-picked or squashed into `main` or the remote's `main` is deleted without asking.
 - `hooks/post-push-runs.sh`: after a `git push`, shows Claude the branch's latest GitHub Actions runs as a nudge to `gh run watch` them. Silent in repos without `.github/workflows/`.
 - `skills/`: planning workflow over one personal plan per project:
   - `/ideate [wish]`: interview, collect wishes into the backlog (or add one wish).
