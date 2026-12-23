@@ -61,6 +61,23 @@ So every chat that edits the plan follows these rules:
   push` commits everything in the folder, so another chat's change can still land in
   your commit; that is harmless, the files are what count.
 
+## Chat names
+
+The user tells the chats apart by their names in the tab and the session list. Each
+of these skills names its chat when it starts, before it records its session name
+anywhere:
+
+- `/work <n>`: `#<n> <shortname>`, for example `#14 notes-export`
+- `/execute`: `/execute`
+- `/refine`: `/refine`
+- `/ideate` without an argument: `/ideate` (a quick add with an argument doesn't rename)
+
+Rename with the session-rename tool (`mcp__claude-vscode__renameSession` in VS Code;
+load it with ToolSearch if it is deferred), with `isAskedFor: true`: typing the
+command is the user's request. Without such a tool, as in a terminal, skip this.
+Renaming may change the name ListAgents shows, so read the session name after
+renaming. `/work` without a number doesn't rename.
+
 ## Files
 
 | File | Holds | Written by |

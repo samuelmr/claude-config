@@ -14,7 +14,8 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Find the plan
 
-Run `${CLAUDE_SKILL_DIR}/plan-sync.sh pull`, then `${CLAUDE_SKILL_DIR}/plan-sync.sh path`.
+Without an argument, name this chat `/ideate` (format.md, "Chat names"); a quick add
+leaves the name alone. Run `${CLAUDE_SKILL_DIR}/plan-sync.sh pull`, then `${CLAUDE_SKILL_DIR}/plan-sync.sh path`.
 
 If there is no plan, start one. In a single question, ask whether the plan should be:
 

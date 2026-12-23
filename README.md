@@ -87,6 +87,10 @@ In practice: `/execute` says "New chat · sonnet, effort medium: `/work 6`". You
 a chat, pick that model and effort, type `/work 6`, and work. When it's done, go back
 to the `/execute` chat. It has already seen the report, or you say "#6 done".
 
+Each chat renames itself when the skill starts, so the tabs show which is which:
+`#6 notes-export` for a `/work` chat, and `/execute`, `/refine` or `/ideate` for those. This
+needs the VS Code extension's rename tool; in a terminal the names stay as they are.
+
 ## Project conventions
 
 The skills don't hard-code anything about a project. They read these headings from the

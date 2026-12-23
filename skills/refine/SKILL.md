@@ -14,7 +14,8 @@ Arguments: `$ARGUMENTS`
 
 ## Start
 
-1. Run `${CLAUDE_SKILL_DIR}/plan-sync.sh pull`, then `${CLAUDE_SKILL_DIR}/plan-sync.sh path`.
+1. Name this chat `/refine` (format.md, "Chat names"). Run
+   `${CLAUDE_SKILL_DIR}/plan-sync.sh pull`, then `${CLAUDE_SKILL_DIR}/plan-sync.sh path`.
    If there is no plan, say so and suggest `/ideate`.
 2. Read `plan.md`, `backlog.md` and `decisions.md`.
 3. **Check the plan against git**: run `git fetch` if there is a remote, then

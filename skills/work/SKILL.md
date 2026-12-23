@@ -22,7 +22,7 @@ chat writes only `outbox.md` there, never the plan's other files.
 2. Read the inbox. Message 1 is the brief: worktree, branch, related decisions, notes.
    Then read card #<n> in `plan.md` and the project's CLAUDE.md (and CLAUDE.local.md
    if present).
-3. In `outbox.md`, set `Session` to this session's name (ListAgents shows it) and
+3. Name this chat `#<n> <shortname>` (format.md, "Chat names"). Then, in `outbox.md`, set `Session` to this session's name (ListAgents shows it) and
    `Read up to` to the inbox's last message.
 4. Work only in the brief's worktree. If it doesn't exist, create it as the brief
    says. Install dependencies first (npm ci, uv sync, ...).
